@@ -6,3 +6,4 @@ data/cache/
 data/profile*.json
 *.log
 .DS_Store
+CLAUDE.local.md

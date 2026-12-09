@@ -1,17 +1,33 @@
 # Workflow
 
-We track work on the GitHub project board.
+The same workflow applies to both of us, whether we're working by hand or through Claude Code (see `CLAUDE.md`). Work is tracked on the [project board](https://github.com/users/s3731804/projects/2), and split into two tracks: see [docs/tracks.md](docs/tracks.md).
+
+## Setup
+- Install the [GitHub CLI](https://cli.github.com/) and log in: `gh auth login`
+- Give it board access: `gh auth refresh -s project`
 
 ## Issues
-- **User stories** describe a feature from the user's side ("As a renter, I want…"), with acceptance criteria.
-- **Tasks** are concrete pieces of work. Link each to its story with "Part of #N".
+- **Epics** (#1–#5) are the big features, written as user stories.
+- **Tasks** are concrete pieces of work. Each sits under its epic as a sub-issue and has a "Done when" checklist.
+- Every task has a **Track** on the board: A (chat & profile), B (search & ranking) or Shared.
 - Create tasks as we pick work up, rather than planning everything up front.
 - Board columns: **Todo → In Progress → In Review → Done**.
 
+## The task script
+`npm run task` keeps issues, branches, PRs and the board in step. Use it instead of moving cards by hand.
+
+| Step | Command | What it does |
+|---|---|---|
+| See the board | `npm run task -- board [--track a] [--mine]` | Open items by status |
+| New task | `npm run task -- new "Title" --track a --epic 1` | Issue, sub-issue of the epic, card in Todo |
+| Start | `npm run task -- start 12` | Assigns you, In Progress, branch `feat/12-title` from main |
+| Ready for review | `npm run task -- review 12` | Pushes, opens a PR with `Closes #12`, In Review |
+| Merge | Partner merges on GitHub | Closes the issue, which moves to Done |
+
 ## Branches and PRs
-- One branch per issue: `feat/12-onboarding-chat`, `fix/20-price-filter`, `chore/3-setup`.
-- Open a PR that says `Closes #N`, so the issue closes when it merges.
-- The other person reviews before merging to `main`. Keep PRs small.
+- One branch per issue, named by the script: `feat/12-onboarding-chat`, `fix/20-price-filter`.
+- No direct pushes to `main`.
+- The other person reviews before merging. Keep PRs small.
 
 ## Commits
 Short, imperative subject: "Add Domain search client", not "added stuff".

@@ -5,7 +5,7 @@ Describe what you're looking for in a chat, and get a ranked shortlist of Domain
 The agent builds a profile from a short onboarding chat: renting or buying, budget, where you work, how you get around, and how long a commute you'll accept. It searches Domain widely, adds commute times and nearest-station distances, then uses Claude for a final pass that ranks and filters the results against the full profile. Give a listing a thumbs up or down with a reason, and the profile updates for the next search.
 
 ## Status
-Early development. See the [project board](../../projects) for progress.
+Early development. See the [project board](https://github.com/users/s3731804/projects/2) for progress.
 
 ## Requirements
 - Node.js 22 or newer
