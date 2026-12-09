@@ -38,3 +38,11 @@ Each "Done when" item lands in at least one commit, and its box is ticked when i
 ### D-009 · Test with sample data, not a pile of unit tests · 2026-12-09
 Once the pipeline hangs together, build a sample data package: a few user profiles (personas) and saved Domain responses. Run the whole pipeline against it offline, then check the shortlists make sense. Add unit tests only for fiddly logic, like filters and query building. Details in `docs/testing.md`.
 **Why:** tests we'd actually run and read, which don't spend API calls.
+
+### D-010 · GitHub flow · 2026-12-09
+`main` always works. Every change happens on a short-lived branch per issue, goes through a PR, and the reviewer merges it with a merge commit, keeping the per-criterion commits. Merged branches are deleted. Direct pushes to `main` are blocked by a branch rule.
+**Why:** this is standard practice, and it means every change has an issue, a branch and a review on record.
+
+### D-011 · Context lives in the repo, not in chats · 2026-12-09
+Anything a teammate or a fresh Claude session needs (decisions, scope, ownership, progress, half-done work) is written to the repo or GitHub as it happens. Before ending a session, Claude checks that nothing exists only in the conversation.
+**Why:** avoiding siloed workflows is a stated goal. Either person, or a fresh agent, should be able to pick up any piece of work from a clean clone.

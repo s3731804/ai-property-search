@@ -11,6 +11,22 @@ A local app. Users build a profile in a chat, the server searches Domain widely,
   - `npm run dev`: server on :3001 plus the Vite dev server.
   - `npm start`: build, serve and open the browser.
 
+## Context lives in the repo, not in chats
+A key goal of this project is no siloed work (D-011). Anything a teammate or a fresh Claude session would need must be in the repo or on GitHub, never only in a chat:
+- **decisions:** `docs/decisions.md`
+- **scope and goals:** `docs/charter.md`
+- **who owns what:** `docs/tracks.md`
+- **where work stands:** the board, issues and PRs
+- **where a half-done issue is up to:** its handoff note
+
+The test: someone who clones the repo and reads these files should know everything this chat knows that matters. Before ending a session, check that nothing decided or learned in it exists only in the conversation. If something does, write it to the right place and push it.
+
+## Start of every session
+1. `git switch main && git pull`.
+2. Read `docs/decisions.md` and `docs/charter.md`.
+3. `npm run task -- board` to see what's open, and `gh pr list` to see work waiting on review. Unmerged branches are where in-flight work lives.
+4. When picking up an In Progress issue, read its latest handoff comment.
+
 ## Decisions and handoffs
 These are how nothing gets lost between the two workspaces. Keeping them current is Claude's job, not the user's.
 - **Read `docs/decisions.md` before starting work.** It's the record of business rules and project decisions, and it overrides anything older in chats or issues.
