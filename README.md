@@ -16,7 +16,7 @@ Early development. See the [project board](https://github.com/users/s3731804/pro
 
 ## Getting started
 ```bash
-git clone <repo-url>
+git clone https://github.com/s3731804/ai-property-search.git
 cd ai-property-search
 npm install
 cp .env.example .env   # then add your keys
@@ -39,7 +39,8 @@ More detail in [docs/architecture.md](docs/architecture.md).
 ```
 client/   React UI (Vite)
 server/   Node + Express backend: Claude, Domain, enrichment
-docs/     Architecture and design notes
+scripts/  task.mjs: the workflow helper (npm run task)
+docs/     Charter, decisions, tracks, architecture, testing
 ```
 
 ## Team

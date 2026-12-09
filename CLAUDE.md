@@ -22,7 +22,7 @@ A key goal of this project is no siloed work (D-011). Anything a teammate or a f
 The test: someone who clones the repo and reads these files should know everything this chat knows that matters. Before ending a session, check that nothing decided or learned in it exists only in the conversation. If something does, write it to the right place and push it.
 
 ## Start of every session
-1. `git switch main && git pull`.
+1. Get up to date. On `main`, or with no work in progress: `git switch main && git pull`. On an issue branch: commit first, then `git pull origin main` to bring it up to date, and stay on the branch.
 2. Read `docs/decisions.md` and `docs/charter.md`.
 3. `npm run task -- board` to see what's open, and `gh pr list` to see work waiting on review. Unmerged branches are where in-flight work lives.
 4. When picking up an In Progress issue, read its latest handoff comment.
@@ -53,3 +53,10 @@ Light-touch (D-007). Claude can run the task script, create and start issues, co
 - Stay inside your track's folders unless the issue says otherwise. If you need a change to a shared contract (profile schema, API shapes in `docs/tracks.md`), make it a Shared issue and tell the user the partner needs to agree.
 - Call the APIs sparingly while developing. Domain's free tier has a daily limit, so cache, or use the saved samples in `server/fixtures/`. Testing approach: `docs/testing.md`.
 - Update the docs in the same PR when behaviour changes.
+
+## gh quirks
+`gh issue view`, `gh pr view` and `gh pr edit` can fail with a "Projects (classic) is being deprecated" error. Workarounds:
+- for `view`, pass `--json <fields>`
+- for edits, use `gh api` (e.g. `gh api -X PATCH repos/s3731804/ai-property-search/pulls/N -f body=...`)
+
+`npm run task` already avoids the failing forms.

@@ -2,12 +2,12 @@
 
 Practical over exhaustive (D-009): test the app the way it'll be used, against data we control, and only write tests we'll actually look at.
 
-## Now: fixtures while building
+## Now: fixtures while building (not created yet; the first Track A and Track B tasks add them)
 Each track saves sample data early, so the two can work without waiting on each other or using up API calls:
 - `server/fixtures/listings.json`: a real Domain response, saved once, with no keys in it
 - `server/fixtures/profile.json`: one hand-written profile that matches the schema
 
-## Later: the sample data package
+## Later: the sample data package (not built yet, #12)
 Once the pipeline runs end to end, build `server/fixtures/scenarios/`:
 - **Personas:** 4–6 profiles that pull in different directions. For example:
   - a student renting on a tight budget, public transport only

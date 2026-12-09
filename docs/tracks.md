@@ -18,6 +18,9 @@ The pipeline that turns a profile into a shortlist.
 - **AI ranking** (#4, ranking part): Claude scores the filtered listings against the whole profile and writes a reason for each.
 - **Folders:** `server/src/search/`, `server/src/enrich/`, `server/src/rank/`, `server/fixtures/`.
 
+## Shared
+Epic #4 (AI ranking) is tagged Shared because it has a part on each track: ranking in B, result cards in A.
+
 ## Shared, done first
 These are the contracts between the tracks. Agree on them before splitting up.
 - **Domain API key and limits** (#7)
