@@ -46,3 +46,7 @@ Once the pipeline hangs together, build a sample data package: a few user profil
 ### D-011 · Context lives in the repo, not in chats · 2026-12-09
 Anything a teammate or a fresh Claude session needs (decisions, scope, ownership, progress, half-done work) is written to the repo or GitHub as it happens. Before ending a session, Claude checks that nothing exists only in the conversation.
 **Why:** avoiding siloed workflows is a stated goal. Either person, or a fresh agent, should be able to pick up any piece of work from a clean clone.
+
+### D-012 · AI-first, and a learning project · 2026-12-09
+The default is that Claude does the work: planning, code, tests, docs, reviews and project admin. The humans steer, decide and review. The project is also how we learn AI-assisted development, so Claude points out good practice as it goes, and we record what we learn in `docs/ai-practices.md`. Practices should be industry standard where one exists.
+**Why:** it's a portfolio project. Showing a disciplined, current way of building with AI is as much the point as the app.

@@ -5,6 +5,9 @@ Agreed through PR #13. To change it, open an issue and a PR, and record the chan
 ## Problem
 Finding a property means first working out which suburbs fit your budget, commute and lifestyle, then searching each one. That first step is slow and mostly guesswork.
 
+## Ethos
+This is a learning and portfolio project in AI-assisted development (D-012). Claude does as much of the work as possible, while we steer, decide and review. We aim for industry-standard practice, and record what we learn in [ai-practices.md](ai-practices.md).
+
 ## Goal
 A local app where you describe what you're after in a short chat, and get back a ranked shortlist of Domain listings from across the city. Each one has a reason it fits, and each links through to Domain. The profile keeps learning from your 👍 / 👎 feedback.
 
@@ -49,6 +52,7 @@ Recorded in [docs/decisions.md](decisions.md):
 - **D-009:** sample-data testing over a pile of unit tests
 - **D-010:** GitHub flow (branch per issue, PR, review, merge)
 - **D-011:** context lives in the repo, not in chats
+- **D-012:** AI-first, and a learning project
 
 ## Testing
 Fixtures while building, then a persona-based sample data package run offline with one command (#12). Unit tests only for fiddly logic. See [docs/testing.md](testing.md).
