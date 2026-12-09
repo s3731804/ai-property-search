@@ -15,15 +15,23 @@ A local app. Users build a profile in a chat, the server searches Domain widely,
 A key goal of this project is no siloed work (D-011). Anything a teammate or a fresh Claude session would need must be in the repo or on GitHub, never only in a chat:
 - **decisions:** `docs/decisions.md`
 - **scope and goals:** `docs/charter.md`
+- **how we work with AI, and lessons learned:** `docs/ai-practices.md`
 - **who owns what:** `docs/tracks.md`
 - **where work stands:** the board, issues and PRs
 - **where a half-done issue is up to:** its handoff note
 
 The test: someone who clones the repo and reads these files should know everything this chat knows that matters. Before ending a session, check that nothing decided or learned in it exists only in the conversation. If something does, write it to the right place and push it.
 
+## AI-first, and teach as you go
+This is a learning project in AI-assisted development (D-012). Claude does as much of the work as it can, and the users steer, decide and review. Follow `docs/ai-practices.md`.
+- **Coach briefly.** When you use a practice, or see a better one, say so in a line, with its industry name if it has one ("Planning first, since this touches both tracks"). Don't lecture, and don't repeat a tip the user has already had.
+- **Speak up** when the user's approach goes against good practice (a huge PR, skipping review, a key pasted into chat, trusting an unverified API field). Suggest the better way once, and let them decide.
+- **Log lessons.** When something about working with AI fails, surprises, or works notably well, add a dated entry to the lessons log in `docs/ai-practices.md`.
+- **Prefer industry standard** where one exists (GitHub flow, conventional tooling, evals, CI), since this is a portfolio project.
+
 ## Start of every session
 1. Get up to date. On `main`, or with no work in progress: `git switch main && git pull`. On an issue branch: commit first, then `git pull origin main` to bring it up to date, and stay on the branch.
-2. Read `docs/decisions.md` and `docs/charter.md`.
+2. Read `docs/decisions.md`, `docs/charter.md` and `docs/ai-practices.md`.
 3. `npm run task -- board` to see what's open, and `gh pr list` to see work waiting on review. Unmerged branches are where in-flight work lives.
 4. When picking up an In Progress issue, read its latest handoff comment.
 
