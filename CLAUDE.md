@@ -35,5 +35,5 @@ Light-touch (D-007). Claude can run the task script, create and start issues, co
 - Merging is the other person's call after review. Don't merge or close issues by hand unless the user says to.
 - Never commit `.env` or any API key. New env variables go in `.env.example` with a comment.
 - Stay inside your track's folders unless the issue says otherwise. If you need a change to a shared contract (profile schema, API shapes in `docs/tracks.md`), make it a Shared issue and tell the user the partner needs to agree.
-- Call the APIs sparingly while developing. Domain's free tier has a daily limit, so cache or use the saved sample responses in `server/fixtures/`.
+- Call the APIs sparingly while developing. Domain's free tier has a daily limit, so cache, or use the saved samples in `server/fixtures/`. Testing approach: `docs/testing.md`.
 - Update the docs in the same PR when behaviour changes.
