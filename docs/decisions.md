@@ -8,7 +8,7 @@ Each entry: what was decided, why, and where it came from. To change a decision,
 
 ### D-001 · It's a local app with a small backend · 2026-12-09
 A Node + Express server holds the API keys and does the work. The React page in the browser is the interface. `npm start` opens it like a desktop app.
-**Why:** API keys can't be in browser code, and results link out to Domain anyway, so a browser UI fits.
+**Why:** API keys can't be in browser code, and results link out to Domain anyway, so a browser UI fits. A desktop wrapper (Electron, Tauri) was considered and left out to save time; it could be added later.
 
 ### D-002 · Keys come from `.env` · 2026-12-09
 The app needs `ANTHROPIC_API_KEY` and `DOMAIN_API_KEY`. `GOOGLE_MAPS_API_KEY` is optional and enables commute times. `.env.example` lists them, and `.env` is never committed.
@@ -40,7 +40,7 @@ Once the pipeline hangs together, build a sample data package: a few user profil
 **Why:** tests we'd actually run and read, which don't spend API calls.
 
 ### D-010 · GitHub flow · 2026-12-09
-`main` always works. Every change happens on a short-lived branch per issue, goes through a PR, and the reviewer merges it with a merge commit, keeping the per-criterion commits. Merged branches are deleted. Direct pushes to `main` are blocked by a branch rule.
+`main` always works. Every change happens on a short-lived branch per issue, goes through a PR, and the reviewer merges it with a merge commit, keeping the per-criterion commits. Merged branches are deleted. Direct pushes to `main` are blocked by a ruleset ("main: PRs only"). The ruleset requires 0 approvals, so neither of us is blocked when the other is away. Review is still expected (D-007), and the setting can go up to 1 if we want GitHub to enforce it.
 **Why:** this is standard practice, and it means every change has an issue, a branch and a review on record.
 
 ### D-011 · Context lives in the repo, not in chats · 2026-12-09

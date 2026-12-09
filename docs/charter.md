@@ -57,6 +57,10 @@ Recorded in [docs/decisions.md](decisions.md):
 ## Testing
 Fixtures while building, then a persona-based sample data package run offline with one command (#12). Unit tests only for fiddly logic. See [docs/testing.md](testing.md).
 
+## Planned automation
+- #14: CI builds and tests every PR
+- #15: the Claude GitHub Action reviews PRs before human review
+
 ## Risks
 | Risk | Plan |
 |---|---|

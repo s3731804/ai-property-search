@@ -23,5 +23,7 @@ The keys never reach the browser.
 A JSON document the chat builds and updates. Hard constraints (budget, beds, rent or buy, max commute), soft preferences, and a list of rules learned from feedback. The user can see and edit the rules.
 
 ## Open questions
+- Whether Domain's listings search accepts a geographic area (radius or polygon) as well as suburbs. If so, the query builder can search by commute zone directly. Check in #8.
+- Google Routes needs a billing account (there is a free monthly allowance). Commute is optional if the key is missing.
 - Domain API free-tier call limits and data-use terms (check the developer portal).
 - Commute: per-suburb vs per-listing accuracy trade-off.
