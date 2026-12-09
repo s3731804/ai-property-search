@@ -63,8 +63,8 @@ Light-touch (D-007). Claude can run the task script, create and start issues, co
 - Update the docs in the same PR when behaviour changes.
 
 ## gh quirks
-`gh issue view`, `gh pr view` and `gh pr edit` can fail with a "Projects (classic) is being deprecated" error. Workarounds:
+`gh issue view`, `gh issue comment`, `gh pr view` and `gh pr edit` can fail with a "Projects (classic) is being deprecated" error. Workarounds:
 - for `view`, pass `--json <fields>`
-- for edits, use `gh api` (e.g. `gh api -X PATCH repos/s3731804/ai-property-search/pulls/N -f body=...`)
+- for edits and comments, use `gh api`. For example, `gh api -X PATCH repos/s3731804/ai-property-search/pulls/N -f body=...`, or `gh api repos/s3731804/ai-property-search/issues/N/comments -F body=@note.md`
 
 `npm run task` already avoids the failing forms.
