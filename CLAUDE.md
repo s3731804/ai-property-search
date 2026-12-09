@@ -25,13 +25,14 @@ These are how nothing gets lost between the two workspaces. Keeping them current
 
 ## Doing the work
 1. **Start:** `npm run task -- start N`. This assigns you, moves the issue to In Progress and creates the branch `<type>/N-<slug>` from the latest main.
-2. **Work:** commit in small steps with short imperative subjects ("Add Domain search client"). Tick the issue's checklist as items land.
+2. **Work:** at least one commit per "Done when" item, and more is fine. Commit whenever something works. Don't save it all for one big commit at the end. Use short imperative subjects that end with the issue number ("Add Domain search client (#8)"). Tick the item's box on the issue when its commit lands.
 3. **Review:** `npm run task -- review N`. This pushes, opens a PR that says `Closes #N`, and moves the issue to In Review. Fill in "How to test".
 4. **Merge:** the other person reviews and merges. Merging closes the issue, and the board moves it to Done.
 
 ## Rules
+Light-touch (D-007). Claude can run the task script, create and start issues, commit, push issue branches and open PRs without asking. Say what you did in a line.
 - Never commit to or push `main` directly. Everything goes through a PR.
-- Ask the user before pushing, opening a PR, merging, or creating or closing issues. Running the `task` script counts: say which command you're about to run.
+- Merging is the other person's call after review. Don't merge or close issues by hand unless the user says to.
 - Never commit `.env` or any API key. New env variables go in `.env.example` with a comment.
 - Stay inside your track's folders unless the issue says otherwise. If you need a change to a shared contract (profile schema, API shapes in `docs/tracks.md`), make it a Shared issue and tell the user the partner needs to agree.
 - Call the APIs sparingly while developing. Domain's free tier has a daily limit, so cache or use the saved sample responses in `server/fixtures/`.

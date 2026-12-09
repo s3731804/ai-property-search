@@ -30,7 +30,12 @@ The same workflow applies to both of us, whether we're working by hand or throug
 - The other person reviews before merging. Keep PRs small.
 
 ## Commits
-Short, imperative subject: "Add Domain search client", not "added stuff".
+- At least one commit per "Done when" item, and tick its box when it lands. Commit often rather than in one lump at the end.
+- Short, imperative subject ending with the issue number: "Add Domain search client (#8)", not "added stuff".
+
+## Decisions and handoffs
+- Business rules and design decisions go in [docs/decisions.md](docs/decisions.md) as they're made, in the same PR.
+- Stopping mid-issue? Leave a comment on it: what's done, what's next, and what's blocked.
 
 ## Secrets
 API keys go in `.env` only. Never commit them. `.env.example` lists the variables.
