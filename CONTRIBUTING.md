@@ -24,10 +24,17 @@ The same workflow applies to both of us, whether we're working by hand or throug
 | Ready for review | `npm run task -- review 12` | Pushes, opens a PR with `Closes #12`, In Review |
 | Merge | Partner merges on GitHub | Closes the issue, which moves to Done |
 
-## Branches and PRs
-- One branch per issue, named by the script: `feat/12-onboarding-chat`, `fix/20-price-filter`.
-- No direct pushes to `main`.
-- The other person reviews before merging. Keep PRs small.
+## GitHub flow
+We use [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) (D-010):
+1. `main` always works.
+2. **Branch:** every issue gets a short-lived branch off the latest `main`, named by the script: `feat/12-onboarding-chat`, `fix/20-price-filter`.
+3. **Commit and push often** to that branch, at least once per "Done when" item.
+4. **Open a PR** (`npm run task -- review N`) once it's ready, or earlier as a draft (`--draft`) to share work in progress.
+5. **Review:** the other person reads it, tries the "How to test" steps, and comments or approves.
+6. **Merge** with a merge commit, which keeps the per-criterion commits. The branch is deleted automatically.
+7. **Pull `main`** before starting the next issue.
+
+The repo enforces it: `main` only accepts changes through a PR, and only merge commits are allowed. If `main` moves while your PR is open, merge `main` into your branch (`git pull origin main`) and push.
 
 ## Commits
 - At least one commit per "Done when" item, and tick its box when it lands. Commit often rather than in one lump at the end.
