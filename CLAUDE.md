@@ -11,6 +11,12 @@ A local app. Users build a profile in a chat, the server searches Domain widely,
   - `npm run dev`: server on :3001 plus the Vite dev server.
   - `npm start`: build, serve and open the browser.
 
+## Decisions and handoffs
+These are how nothing gets lost between the two workspaces. Keeping them current is Claude's job, not the user's.
+- **Read `docs/decisions.md` before starting work.** It's the record of business rules and project decisions, and it overrides anything older in chats or issues.
+- **Record decisions as they're made.** When the user settles a business rule or design choice (what to filter, how ranking weighs something, a scope cut, a tool choice), add a `D-NNN` entry to `docs/decisions.md` in the same branch. Give the date, what was decided, and a one-line why. List it under "Decisions" in the PR body. To change one, add a new entry and mark the old one "Replaced by D-NNN".
+- **Leave a handoff note when stopping mid-issue.** At the end of a session with an issue still In Progress, comment on the issue: what's done, what's next, and anything blocked or undecided. When picking up an issue, read its latest handoff note first.
+
 ## Every piece of work has an issue
 - Before writing code, find or create its issue. Check the board first: `npm run task -- board`.
 - New work: `npm run task -- new "<title>" --track a|b|shared --epic N`. Use the epic it belongs to (#1–#5). Write the "Done when" checklist before starting.
